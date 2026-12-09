@@ -91,7 +91,6 @@ function App() {
             <div className="flex items-center justify-between">
               <label
                 className="pr-4 pl-2 text-xl hover:cursor-pointer md:text-2xl md:portrait:text-3xl"
-                htmlFor="numbers"
               >
                 Numbers
               </label>
@@ -101,7 +100,8 @@ function App() {
                 name="numbers"
                 id="numbers"
                 checked={isNumbersAllowed}
-                onClick={() => setIsNumbersAllowed((prev) => !prev)}
+                onClick={(e) => e.stopPropagation()}
+                onChange={(e) => setIsNumbersAllowed(e.target.checked)}
               />
             </div>
             <span className="text-lg md:portrait:text-2xl">(0-9)</span>
@@ -115,7 +115,6 @@ function App() {
             <div className="flex items-center justify-between">
               <label
                 className="pr-4 pl-2 text-xl hover:cursor-pointer md:text-2xl md:portrait:text-3xl"
-                htmlFor="symbols"
               >
                 Symbols
               </label>
@@ -125,7 +124,8 @@ function App() {
                 name="symbols"
                 id="symbols"
                 checked={isSymbolsAllowed}
-                onClick={() => setIsSymbolsAllowed((prev) => !prev)}
+                onClick={(e) => e.stopPropagation()}
+                onChange={(e) => setIsSymbolsAllowed(e.target.checked)}
               />
             </div>
             <span className="text-lg md:portrait:text-2xl">(!@#$)</span>
